@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Information System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f2fa;
+            color: #302744;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1120px;
+            margin: 18px auto;
+        }
+
+        h1 {
+            margin: 0 0 18px;
+            color: #6f01b9;
+            font-size: 38px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e4dcef;
+            border-radius: 9px;
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            margin: 0;
+            padding: 14px 20px 10px;
+            color: #503578;
+            font-size: 15px;
+        }
+
+        .add-card {
+            padding-bottom: 14px;
+        }
+
+        .add-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 14px;
+            align-items: end;
+            padding: 0 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        label {
+            color: #503578;
+            font-size: 13px;
+        }
+
+        input {
+            width: 100%;
+            height: 40px;
+            padding: 8px 10px;
+            border: 1px solid #c9bddb;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: 2px solid #6f01b9;
+            border-color: #6f01b9;
+        }
+
+        button {
+            height: 40px;
+            padding: 0 16px;
+            border: none;
+            border-radius: 5px;
+            background: #6f01b9;
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #560092;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px 30px;
+            text-align: left;
+            border-bottom: 1px solid #e4dcef;
+        }
+
+        th {
+            color: #503578;
+            font-size: 13px;
+        }
+
+        td {
+            color: #44566a;
+            font-size: 13px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .delete-button {
+            display: inline-block;
+            padding: 8px 20px;
+            border: 1px solid #f0dddd;
+            border-radius: 5px;
+            background: #fffafa;
+            color: #b55d60;
+            text-decoration: none;
+        }
+
+        .delete-button:hover {
+            background: #fdeaea;
+        }
+
+        @media (max-width: 700px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            .add-form {
+                grid-template-columns: 1fr;
+            }
+
+            th, td {
+                padding: 12px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+        <h1>Student Information System</h1>
+
+        <section class="card add-card">
+            <h2 class="card-title">Add a student</h2>
+            <form class="add-form" action="/addStudent" method="POST">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Registration number</label>
+                    <input type="text" name="regno" required>
+                </div>
+
+                <div class="form-group">
+                    <label>CGPA</label>
+                    <input type="number" name="cgpa" step="0.01" min="0" max="10" required>
+                </div>
+
+                <button type="submit">Add student</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title">Student records</h2>
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Registration number</th>
+                    <th>CGPA</th>
+                    <th>Actions</th>
+                </tr>
+
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.regno }}</td>
+                    <td>{{ student.cgpa }}</td>
+                    <td>
+                        <a class="delete-button" href="/delete/{{ student.name }}">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </section>
+    </main>
+
+</body>
+</html>
